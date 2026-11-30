@@ -1,19 +1,20 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { TextLink } from "@/components/ui/Button";
 import { aboutHero } from "@/content/about";
-import { heroWall } from "@/content/company-preview";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { BlurWords, dissolveWords, resolveWords } from "./BlurText";
 import styles from "./CompanyHero.module.css";
 
 /**
- * The opening. A wall of real team photos drifts slowly behind the night.
- * "PSQUARE is not a company." resolves out of a blur on arrival; as the page
- * scrolls, those words melt away and "It’s a mindset." resolves in their
- * place, then the lead and the link settle in under it.
+ * The opening: the brand gradient, moving. Two streams of light (violet from
+ * the top right, magenta from the bottom left) drift slowly against each
+ * other across the night, under a fine grain. Laid out like the landing
+ * hero: the title at the bottom left, the lead and link at the bottom right. "PSQUARE is not a
+ * company." resolves out of a blur on arrival; as the page scrolls, those
+ * words melt away and "It’s a mindset." resolves in their place while the
+ * light slowly grows. The lead and the link stay beside it throughout.
  */
 export function CompanyHero() {
   const root = useRef<HTMLElement>(null);
@@ -27,18 +28,17 @@ export function CompanyHero() {
         const lineA = el.querySelector<HTMLElement>("[data-h=a]")!;
         const lineB = el.querySelector<HTMLElement>("[data-h=b]")!;
         const after = el.querySelectorAll<HTMLElement>("[data-h=after]");
-        const wall = el.querySelector<HTMLElement>("[data-h=wall]")!;
-        const dim = el.querySelector<HTMLElement>("[data-h=dim]")!;
+        const light = el.querySelector<HTMLElement>("[data-h=light]")!;
 
-        // Arrival: the first line resolves on its own clock.
-        const intro = gsap.timeline({ delay: 0.25 });
+        // Arrival: the light rises out of the dark, the first line resolves, the lead settles in.
+        const intro = gsap.timeline({ delay: 0.15 });
         gsap.set(lineA.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
-        intro.fromTo(wall, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 2.4, ease: "psq" }, 0);
-        resolveWords(intro, lineA, 0.35, 0.11, 0.6);
+        intro.fromTo(light, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 2.6, ease: "psq" }, 0);
+        const end = resolveWords(intro, lineA, 0.5, 0.11, 0.6);
+        intro.fromTo(after, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: "psq" }, end - 0.4);
 
-        // Scroll: line one melts, line two resolves, the wall dims behind it.
+        // Scroll: line one melts, line two resolves, the light grows towards the words.
         gsap.set(lineB.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
-        gsap.set(after, { opacity: 0, y: 24 });
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6 },
@@ -46,8 +46,7 @@ export function CompanyHero() {
         tl.to({}, { duration: 0.12 });
         const t1 = dissolveWords(tl, lineA, 0.12, 0.06, 0.2);
         const t2 = resolveWords(tl, lineB, t1 - 0.12, 0.08, 0.22);
-        tl.to(dim, { opacity: 1, duration: t2 }, 0);
-        tl.to(after, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08, ease: "power2.out" }, t2 - 0.05);
+        tl.fromTo(light, { scale: 1, xPercent: 0 }, { scale: 1.18, xPercent: -6, duration: t2 + 0.4 }, 0);
         tl.to({}, { duration: 0.35 });
         return () => intro.kill();
       });
@@ -65,33 +64,15 @@ export function CompanyHero() {
       className={styles.section}
     >
       <div className={styles.stage}>
-        <div aria-hidden="true" data-h="wall" className={styles.wall}>
-          <div className={styles.tilt}>
-          {heroWall.map((col, i) => (
-            <div key={i} className={styles.col} data-dir={i % 2 ? "down" : "up"}>
-              {/* Two copies of the column, so the drift loops without a seam. */}
-              {[0, 1].map((copy) => (
-                <div key={copy} className={styles.strip}>
-                  {col.map((p) => (
-                    <div key={p.src} className={styles.photo}>
-                      <Image
-                        src={p.src}
-                        alt=""
-                        fill
-                        sizes="(min-width: 900px) 25vw, 50vw"
-                        className={styles.img}
-                        priority={copy === 0 && i < 2}
-                      />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          ))}
-          </div>
+        <div aria-hidden="true" data-h="light" className={styles.light}>
+          {/* Two pre-blurred streams of light (rendered from the brand gradient), drifting apart and back. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/company/hero-light-top.webp" alt="" className={`${styles.stream} ${styles.top}`} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.bottom}`} />
         </div>
-        <div aria-hidden="true" className={styles.scrim} />
-        <div aria-hidden="true" data-h="dim" className={styles.dim} />
+        <div aria-hidden="true" className={styles.grain} />
+        <div aria-hidden="true" className={styles.floor} />
 
         <div className={styles.inner}>
           <h1 className={styles.title} aria-label={`${a} ${b}`}>
@@ -102,13 +83,13 @@ export function CompanyHero() {
               <BlurWords text={b} />
             </span>
           </h1>
-          <p data-h="after" className={styles.lead}>
-            {aboutHero.lead}
-          </p>
-          <div data-h="after">
-            <TextLink href={aboutHero.link.href} className={styles.link}>
-              {aboutHero.link.label}
-            </TextLink>
+          <div data-h="after" className={styles.side}>
+            <p className={styles.lead}>{aboutHero.lead}</p>
+            <div>
+              <TextLink href={aboutHero.link.href} className={styles.link}>
+                {aboutHero.link.label}
+              </TextLink>
+            </div>
           </div>
         </div>
       </div>

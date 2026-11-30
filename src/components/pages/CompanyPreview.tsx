@@ -4,7 +4,7 @@ import { PageReveal } from "@/components/providers/PageReveal";
 import { CultureFold } from "@/components/sections/company/CultureFold";
 import { CompanyHero } from "@/components/sections/company/CompanyHero";
 import { CountStage } from "@/components/sections/company/CountStage";
-import { JourneyPan } from "@/components/sections/company/JourneyPan";
+import { JourneyIntro } from "@/components/sections/company/JourneyIntro";
 import { MindsetSteps } from "@/components/sections/company/MindsetSteps";
 import { Founders } from "@/components/sections/company/Founders";
 import { Leaders } from "@/components/sections/company/Leaders";
@@ -27,7 +27,7 @@ export function CompanyPreview({ region }: { region: Region }) {
       <main id="main" tabIndex={-1}>
         <CompanyHero />
         <CountStage />
-        <JourneyPan />
+        <JourneyIntro />
         <MindsetSteps />
         <Founders />
         <Leaders />

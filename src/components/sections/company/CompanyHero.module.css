@@ -1,7 +1,7 @@
 /*
- * The Company hero: a pinned screen (CSS sticky) over a drifting wall of team
- * photos. The section is taller than the screen so the title change has room
- * to play out with the scroll.
+ * The Company hero: a held screen (CSS sticky) of the moving brand gradient,
+ * laid out like the landing hero. The
+ * section is taller than the screen so the title change has room to play out.
  */
 .section {
   position: relative;
@@ -14,131 +14,119 @@
   top: 0;
   height: 100svh;
   overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-/* The wall: four columns, tilted a touch and oversized so no edge ever shows. */
-.wall {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.tilt {
-  position: absolute;
-  inset: -30% -12%;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1.2vw, 20px);
-  transform: rotate(-7deg);
-}
-.col {
   display: flex;
-  flex-direction: column;
-  will-change: transform;
-  animation: drift-up 120s linear infinite;
-}
-.col[data-dir="down"] {
-  animation-name: drift-down;
-  animation-duration: 140s;
-}
-.strip {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(10px, 1.2vw, 20px);
-  padding-bottom: clamp(10px, 1.2vw, 20px);
-}
-.photo {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--r-media);
-  overflow: hidden;
-  background: var(--night-surface);
-}
-.img {
-  object-fit: cover;
-  filter: saturate(0.55);
-}
-@keyframes drift-up {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(0, -50%, 0);
-  }
-}
-@keyframes drift-down {
-  from {
-    transform: translate3d(0, -50%, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
+  align-items: flex-end;
 }
 
 /*
- * The night over the wall: a dark centre for the title, darker corners, and a
- * solid edge at the bottom so the next chapter follows with no seam.
+ * The light: two pre-blurred streams, each an image of the gradient with a
+ * quarter of margin on every side, so they can drift without showing an edge.
  */
-.scrim {
+.light {
   position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--night) 70%, transparent) 0%,
-      transparent 26%,
-      transparent 62%,
-      var(--night) 100%
-    ),
-    radial-gradient(
-      ellipse 62% 54% at 50% 50%,
-      color-mix(in srgb, var(--night) 84%, transparent) 0%,
-      color-mix(in srgb, var(--night) 66%, transparent) 55%,
-      color-mix(in srgb, var(--night) 80%, transparent) 100%
-    );
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+  transform-origin: 50% 50%;
 }
-.dim {
+.stream {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  opacity: 0;
-  background: color-mix(in srgb, var(--night) 62%, transparent);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  /* Soft light stretches without looking stretched, so the composition holds at any shape of screen. */
+  object-fit: fill;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top {
+    animation: drift-top 18s ease-in-out infinite alternate;
+  }
+  .bottom {
+    animation: drift-bottom 23s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift-top {
+  from {
+    transform: translate3d(2%, -2%, 0) rotate(2deg);
+  }
+  to {
+    transform: translate3d(-5%, 4%, 0) rotate(-4deg) scale(1.06);
+  }
+}
+@keyframes drift-bottom {
+  from {
+    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) rotate(3deg) scale(1.05);
+  }
+}
+/* Fine grain over everything, as in the gradient; it also smooths any banding. */
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/media/company/hero-grain.webp") repeat;
+  background-size: 256px 256px;
+  opacity: 0.075;
+  pointer-events: none;
+}
+/* The very foot settles into the night, so the next chapter follows without a seam. */
+.floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(to top, var(--night) 0%, transparent 100%);
+  pointer-events: none;
 }
 
+/* The same frame as the landing hero: title bottom left, lead and link bottom right. */
 .inner {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   width: 100%;
   max-width: var(--container);
-  padding: var(--nav-h) var(--gutter) 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: clamp(24px, 2.6vw, 36px);
+  margin: 0 auto;
+  padding: var(--hero-top) var(--gutter) clamp(48px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px var(--hero-gap);
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  }
 }
 .title {
   margin: 0;
   display: grid;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(48px, 7.6vw, 140px);
+  font-size: var(--fs-display);
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
 }
 .lineA,
 .lineB {
   display: block;
+  max-width: 14ch;
   text-wrap: balance;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 8px;
 }
 .lead {
   margin: 0;
-  max-width: 44ch;
+  max-width: 34ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
-  color: var(--night-body);
+  color: var(--night-text);
   text-wrap: pretty;
 }
 .section .link {
@@ -147,32 +135,22 @@
   color: var(--night-text);
 }
 
-/* With motion: the two lines share one place, and the second replaces the first. */
+/* With motion: the two lines share one place (their foot), and the second replaces the first. */
 @media (prefers-reduced-motion: no-preference) {
   .lineA,
   .lineB {
     grid-area: 1 / 1;
-  }
-  .lineA {
-    max-width: 12ch;
-    justify-self: center;
-  }
-  .lineB {
-    align-self: center;
+    align-self: end;
   }
 }
 
-/* Phones: a narrower, taller wall and a shorter hold. */
 @media (max-width: 899px) {
   .section {
     height: 200svh;
   }
-  .tilt {
-    inset: -24% -60%;
-  }
 }
 
-/* Reduced motion: the wall holds still and both lines simply sit together. */
+/* Reduced motion: the light holds still and both lines simply sit together. */
 @media (prefers-reduced-motion: reduce) {
   .section {
     height: auto;
@@ -181,9 +159,5 @@
     position: relative;
     min-height: 100svh;
     height: auto;
-    padding: 96px 0;
-  }
-  .col {
-    animation: none;
   }
 }

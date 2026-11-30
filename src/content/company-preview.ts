@@ -4,43 +4,6 @@
  * drift apart.
  */
 
-const img = (name: string) => `/images/about/${name}.webp`;
-
-/** The hero wall: real team photos, four drifting columns, darkened behind the title. */
-export const heroWall: { src: string; alt: string }[][] = [
-  [
-    { src: img("day-1"), alt: "" },
-    { src: img("away-2"), alt: "" },
-    { src: img("habits-4b"), alt: "" },
-  ],
-  [
-    { src: img("habits-1"), alt: "" },
-    { src: img("cel-1-r"), alt: "" },
-    { src: img("away-4"), alt: "" },
-  ],
-  [
-    { src: img("day-4"), alt: "" },
-    { src: img("golive-smile"), alt: "" },
-    { src: img("away-3"), alt: "" },
-  ],
-  [
-    { src: img("cel-2"), alt: "" },
-    { src: img("day-2b"), alt: "" },
-    { src: img("habits-3"), alt: "" },
-  ],
-];
-
-/**
- * One portrait per year of the journey, in the same order as
- * `journey.milestones`. All are shown at 4:5 with one shared grade.
- */
-export const journeyPhotos = [
-  { src: img("founder-still-1"), alt: "Prabhjot Singh in the PSQUARE office", pos: "50% 40%" },
-  { src: img("habits-4b"), alt: "Reviewing a build together", pos: "50% 30%" },
-  { src: img("habits-1"), alt: "A Monday Motivation session", pos: "56% 40%" },
-  { src: img("golive-smile"), alt: "Celebrating a go-live with the team", pos: "58% 40%" },
-  { src: img("away-4"), alt: "The team together on an away day", pos: "50% 40%" },
-];
 
 export const companyPreview = {
   numbersLead: "Every number started with one team and one simple idea.",
