@@ -22,7 +22,7 @@ import type { Region } from "@/lib/region";
  */
 export function CompanyPreview({ region }: { region: Region }) {
   return (
-    <div id="psq-page" className="page">
+    <div id="psq-page" className="page" data-night-page="">
       <SiteNav region={region} current="co" startDark />
       <main id="main" tabIndex={-1}>
         <CompanyHero />

@@ -13,8 +13,8 @@ import styles from "./CompanyHero.module.css";
  * other across the night, under a fine grain. Laid out like the landing
  * hero: the title at the bottom left, the lead and link at the bottom right. "PSQUARE is not a
  * company." resolves out of a blur on arrival; as the page scrolls, those
- * words melt away and "It’s a mindset." resolves in their place while the
- * light grows a touch. The lead and the link stay beside it throughout.
+ * words melt away and "It’s a mindset." resolves in their place. The lead
+ * and the link stay beside it throughout.
  */
 export function CompanyHero() {
   const root = useRef<HTMLElement>(null);
@@ -28,9 +28,7 @@ export function CompanyHero() {
         const lineA = el.querySelector<HTMLElement>("[data-h=a]")!;
         const lineB = el.querySelector<HTMLElement>("[data-h=b]")!;
         const after = el.querySelectorAll<HTMLElement>("[data-h=after]");
-        // Two layers, so the arrival and the scroll never drive the same element.
         const light = el.querySelector<HTMLElement>("[data-h=light]")!;
-        const lightScroll = el.querySelector<HTMLElement>("[data-h=light-scroll]")!;
 
         // Arrival: the light rises out of the dark, the first line resolves, the lead settles in.
         const intro = gsap.timeline({ delay: 0.15 });
@@ -39,7 +37,8 @@ export function CompanyHero() {
         const end = resolveWords(intro, lineA, 0.5, 0.11, 0.6);
         intro.fromTo(after, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: "psq" }, end - 0.4);
 
-        // Scroll: line one melts, line two resolves, the light grows towards the words.
+        // Scroll: line one melts, line two resolves. The light is never scaled:
+        // resizing a layer this large makes the browser redraw it, which flashes.
         gsap.set(lineB.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
         const tl = gsap.timeline({
           defaults: { ease: "none" },
@@ -47,8 +46,7 @@ export function CompanyHero() {
         });
         tl.to({}, { duration: 0.12 });
         const t1 = dissolveWords(tl, lineA, 0.12, 0.06, 0.2);
-        const t2 = resolveWords(tl, lineB, t1 - 0.12, 0.08, 0.22);
-        tl.fromTo(lightScroll, { scale: 1 }, { scale: 1.05, duration: t2 + 0.4 }, 0);
+        resolveWords(tl, lineB, t1 - 0.12, 0.08, 0.22);
         tl.to({}, { duration: 0.35 });
         return () => intro.kill();
       });
@@ -67,13 +65,11 @@ export function CompanyHero() {
     >
       <div className={styles.stage}>
         <div aria-hidden="true" data-h="light" className={styles.light}>
-          <div data-h="light-scroll" className={styles.lightScroll}>
           {/* Two pre-blurred streams of light (rendered from the brand gradient), drifting apart and back. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/company/hero-light-top.webp" alt="" className={`${styles.stream} ${styles.top}`} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.bottom}`} />
-          </div>
         </div>
         <div aria-hidden="true" className={styles.grain} />
         <div aria-hidden="true" className={styles.floor} />

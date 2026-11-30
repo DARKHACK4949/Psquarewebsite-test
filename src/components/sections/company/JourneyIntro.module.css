@@ -184,6 +184,7 @@
   max-width: none;
   object-fit: fill;
   opacity: 0;
+  will-change: transform, opacity;
 }
 .grain {
   position: absolute;

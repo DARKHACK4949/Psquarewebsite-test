@@ -20,6 +20,14 @@ html.lenis body {
 html {
   background: var(--paper);
 }
+/*
+ * All-night pages (the Company preview): the base under everything is night
+ * too, so nothing white can show through while the browser is still drawing a
+ * layer, or when the page is pulled past its ends.
+ */
+html:has([data-night-page]) {
+  background: var(--night);
+}
 html,
 body {
   margin: 0;

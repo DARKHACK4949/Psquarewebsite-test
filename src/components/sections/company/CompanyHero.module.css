@@ -28,11 +28,7 @@
   top: -25%;
   width: 150%;
   height: 150%;
-}
-.lightScroll {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 50%;
+  will-change: opacity;
 }
 .stream {
   position: absolute;
@@ -57,7 +53,7 @@
     transform: translate3d(2%, -2%, 0) rotate(2deg);
   }
   to {
-    transform: translate3d(-5%, 4%, 0) rotate(-4deg) scale(1.06);
+    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
   }
 }
 @keyframes drift-bottom {
@@ -65,7 +61,7 @@
     transform: translate3d(-2%, 2%, 0) rotate(-2deg);
   }
   to {
-    transform: translate3d(5%, -4%, 0) rotate(3deg) scale(1.05);
+    transform: translate3d(5%, -4%, 0) rotate(3deg);
   }
 }
 /* Fine grain over everything, as in the gradient; it also smooths any banding. */

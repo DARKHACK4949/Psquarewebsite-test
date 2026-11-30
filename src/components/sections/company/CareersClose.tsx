@@ -28,7 +28,7 @@ export function CareersClose({ href }: { href: string }) {
           defaults: { ease: "none" },
           scrollTrigger: { trigger: el, start: "top 75%", end: "top 10%", scrub: 0.6 },
         });
-        tl.fromTo(el.querySelector("[data-k=light]"), { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1 }, 0);
+        tl.fromTo(el.querySelector("[data-k=light]"), { opacity: 0 }, { opacity: 1, duration: 1 }, 0);
         const end = resolveWords(tl, h, 0.25, 0.07, 0.22);
         tl.fromTo(el.querySelector("[data-k=side]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, end - 0.15);
       });
