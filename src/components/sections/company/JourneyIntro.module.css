@@ -168,7 +168,8 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 150%;
+  /* Never taller than the screen, so its soft edge has fully faded before the top or bottom cuts it. */
+  width: min(150%, 92svh);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
