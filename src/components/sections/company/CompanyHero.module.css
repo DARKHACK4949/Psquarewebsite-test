@@ -28,6 +28,10 @@
   top: -25%;
   width: 150%;
   height: 150%;
+}
+.lightScroll {
+  position: absolute;
+  inset: 0;
   transform-origin: 50% 50%;
 }
 .stream {
@@ -141,6 +145,17 @@
   .lineB {
     grid-area: 1 / 1;
     align-self: end;
+  }
+  /*
+   * The arrival's starting state, set from the first paint so nothing flashes
+   * before the script takes over: the light, the first line's words, the
+   * second line and the side all start hidden, and the arrival brings them in.
+   */
+  .light,
+  .side,
+  .lineA [data-w="sharp"],
+  .lineB [data-w="sharp"] {
+    opacity: 0;
   }
 }
 
