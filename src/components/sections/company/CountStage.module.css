@@ -1,51 +1,31 @@
-/*
- * The numbers: a pinned screen (CSS sticky). The title sits top left; the
- * figure owns the rest of the screen, one at a time, set huge and light.
- */
+/* The numbers: a chapter on the page's grid, title left, line right, the figures in a row. */
 .section {
   position: relative;
-  height: 400svh;
   background: var(--night);
   color: var(--night-text);
 }
-.stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-}
-/* A low plum glow behind the figure, so the night has depth. */
-.stage::before {
-  content: "";
-  position: absolute;
-  inset: auto -10% -40% 20%;
-  height: 90%;
-  background: radial-gradient(
-    ellipse 50% 50% at 50% 50%,
-    color-mix(in oklch, var(--aurora-b) 38%, transparent),
-    transparent 70%
-  );
-  pointer-events: none;
-}
 .inner {
-  position: relative;
-  height: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: calc(var(--nav-h) + clamp(24px, 4vw, 56px)) var(--gutter) clamp(32px, 4vw, 56px);
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+  padding: var(--section) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 8vw, 120px);
 }
 .top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 48px;
+  display: grid;
+  gap: 20px;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    column-gap: var(--hero-gap);
+  }
 }
 .h2 {
   margin: 0;
-  max-width: 12ch;
+  max-width: 14ch;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h2);
@@ -54,7 +34,7 @@
 }
 .lead {
   margin: 0;
-  max-width: 30ch;
+  max-width: 34ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   color: var(--night-body);
@@ -65,102 +45,45 @@
   margin: 0;
   padding: 0;
   display: grid;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+@media (min-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
+  }
 }
 .stat {
-  grid-area: 1 / 1;
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  padding-top: clamp(20px, 2.4vw, 32px);
+}
+/* A fine rule over each figure; it draws across as the row arrives. */
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--night-border);
+  transform-origin: left center;
 }
 .figure {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(160px, 30vw, 520px);
-  line-height: 0.8;
-  letter-spacing: -0.07em;
+  font-size: clamp(56px, 6.4vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
-}
-.num {
-  position: relative;
-  display: inline-block;
-}
-.sharp {
-  display: inline-block;
-}
-.soft {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  filter: blur(22px);
-  pointer-events: none;
 }
 .suffix {
   color: var(--night-accent);
 }
 .label {
   margin: 0;
-  padding-left: 0.4em;
-  font-size: var(--fs-item);
-  letter-spacing: var(--ls-title);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--night-body);
-}
-
-.bars {
-  margin-top: clamp(24px, 3vw, 40px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 360px;
-}
-.track {
-  position: relative;
-  height: 2px;
-  border-radius: var(--r-pill);
-  background: var(--night-line);
-  overflow: hidden;
-}
-.fill {
-  position: absolute;
-  inset: 0;
-  background: var(--night-text);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-@media (max-width: 899px) {
-  .section {
-    height: 320svh;
-  }
-  .figure {
-    font-size: clamp(120px, 44vw, 260px);
-  }
-}
-
-/* Reduced motion: the three figures in a row, fully resolved. */
-@media (prefers-reduced-motion: reduce) {
-  .section {
-    height: auto;
-  }
-  .stage {
-    position: relative;
-    height: auto;
-    min-height: 100svh;
-  }
-  .stats {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 48px;
-    padding-top: 64px;
-  }
-  .stat {
-    grid-area: auto;
-  }
-  .figure {
-    font-size: clamp(96px, 12vw, 200px);
-  }
-  .bars {
-    display: none;
-  }
 }
